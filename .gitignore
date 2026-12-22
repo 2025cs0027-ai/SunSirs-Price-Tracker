@@ -16,3 +16,10 @@ data/*.xlsx
 
 # Application logs
 logs/
+
+# Local testing and inspection scripts
+browser_test.py
+daily_price_test.py
+excel_test.py
+extractor_test.py
+inspect_html.py
