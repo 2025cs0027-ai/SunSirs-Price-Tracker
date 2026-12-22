@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SunSirs Price Tracker</title>
+
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div>
+            <h1>SunSirs Price Tracker</h1>
+            <p>China Spot Market · Daily Commodity Prices</p>
+        </div>
+
+        <a href="/download-excel" class="download-btn">
+            Download Excel
+        </a>
+    </header>
+
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+
+        <section class="intro">
+            <h2>Commodity Prices</h2>
+            <p>Track daily price movements of selected raw materials.</p>
+        </section>
+
+
+        <!-- Commodity Price Cards -->
+        <section class="price-cards">
+
+            <div class="price-card">
+                <p class="material-name">MTBE</p>
+                <h2 id="mtbe-price">Loading...</h2>
+                <p id="mtbe-date">Reporting date: --</p>
+            </div>
+
+            <div class="price-card">
+                <p class="material-name">Aniline</p>
+                <h2 id="aniline-price">Loading...</h2>
+                <p id="aniline-date">Reporting date: --</p>
+            </div>
+
+            <div class="price-card">
+                <p class="material-name">Bromine</p>
+                <h2 id="bromine-price">Loading...</h2>
+                <p id="bromine-date">Reporting date: --</p>
+            </div>
+
+        </section>
+
+
+        <!-- Price Trend Graph -->
+        <section class="chart-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Price Trends</h2>
+                    <p>Historical price movements</p>
+                </div>
+
+                <select id="material-selector">
+                    <option value="MTBE">MTBE</option>
+                    <option value="Aniline">Aniline</option>
+                    <option value="Bromine">Bromine</option>
+                </select>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="price-chart"></canvas>
+            </div>
+        </section>
+
+
+        <!-- Price Summary -->
+        <section class="summary-section">
+            <h2>Price Summary</h2>
+
+            <div class="summary-content">
+                <div>
+                    <p>Latest Price</p>
+                    <h3 id="latest-price">--</h3>
+                </div>
+
+                <div>
+                    <p>Previous Price</p>
+                    <h3 id="previous-price">--</h3>
+                </div>
+
+                <div>
+                    <p>Price Change</p>
+                    <h3 id="price-change">--</h3>
+                </div>
+
+                <div>
+                    <p>Reporting Date</p>
+                    <h3 id="reporting-date">--</h3>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Source: SunSirs · China Commodity Data Group</p>
+    </footer>
+
+
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript -->
+    <script src="/frontend/script.js"></script>
+
+</body>
+
+</html>

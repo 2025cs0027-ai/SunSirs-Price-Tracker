@@ -1,0 +1,18 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Excel data
+data/*.xlsx
+
+# Environment variables
+.env
+
+# Backup Excel files
+*.xlsx
+
+# Application logs
+logs/
