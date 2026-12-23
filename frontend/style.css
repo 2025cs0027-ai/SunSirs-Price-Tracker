@@ -290,3 +290,34 @@ body {
     color: #647174;
     margin-bottom: 12px;
 }
+
+/* Chart Time Range Filters */
+.chart-filters {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.time-filter {
+    padding: 8px 16px;
+    border: 1px solid #D6E5E3;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #647174;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.time-filter:hover {
+    border-color: #153A40;
+    color: #153A40;
+}
+
+.time-filter.active {
+    background-color: #153A40;
+    border-color: #153A40;
+    color: #FFFFFF;
+}
