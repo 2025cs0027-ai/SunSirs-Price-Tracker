@@ -74,9 +74,16 @@
                 </select>
             </div>
 
-            <div class="chart-container">
-                <canvas id="price-chart"></canvas>
-            </div>
+            <!-- Time Range Filters -->
+        <div class="chart-filters">
+            <button class="time-filter active" data-range="7">7 Days</button>
+            <button class="time-filter" data-range="30">30 Days</button>
+            <button class="time-filter" data-range="90">90 Days</button>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="price-chart"></canvas>
+        </div>
         </section>
 
 

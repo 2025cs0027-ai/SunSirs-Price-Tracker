@@ -88,22 +88,37 @@ function updatePriceCards(records) {
     });
 }
 
-
+let selectedTimeRange = 7;
 
 // Prepare graph data
+
 function updateChart() {
 
     const selectedMaterial = document.getElementById(
         "material-selector"
     ).value;
 
-    // Keep only actual numeric prices
+    // Calculate the date range
+    const endDate = new Date();
+    endDate.setHours(23, 59, 59, 999);
+
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - selectedTimeRange + 1);
+    startDate.setHours(0, 0, 0, 0);
+
+    // Keep only numeric prices within the selected date range
     const materialRecords = allPriceRecords
-        .filter(record =>
-            record.material === selectedMaterial &&
-            typeof record.price === "number" &&
-            Number.isFinite(record.price)
-        )
+        .filter(record => {
+            const recordDate = new Date(record.date);
+
+            return (
+                record.material === selectedMaterial &&
+                typeof record.price === "number" &&
+                Number.isFinite(record.price) &&
+                recordDate >= startDate &&
+                recordDate <= endDate
+            );
+        })
         .sort((a, b) => new Date(a.date) - new Date(b.date));
 
     const labels = materialRecords.map(record =>
@@ -120,11 +135,9 @@ function updateChart() {
             label: selectedMaterial + " Price (RMB/ton)",
             data: prices,
 
-            // Line styling
             borderColor: "#153A40",
             borderWidth: 2.5,
 
-            // Data point styling
             backgroundColor: "#BD5A19",
             pointBackgroundColor: "#BD5A19",
             pointBorderColor: "#FFFFFF",
@@ -135,7 +148,6 @@ function updateChart() {
             pointHoverBorderColor: "#FFFFFF",
             pointHoverBorderWidth: 3,
 
-            // Smooth curve and subtle fill
             tension: 0.35,
             fill: true
         }]
@@ -151,12 +163,10 @@ function updateChart() {
         },
 
         plugins: {
-
             legend: {
                 display: false
             },
 
-            // Tooltip styling
             tooltip: {
                 enabled: true,
                 backgroundColor: "#153A40",
@@ -180,7 +190,6 @@ function updateChart() {
         },
 
         scales: {
-
             x: {
                 title: {
                     display: true,
@@ -245,6 +254,7 @@ function updateChart() {
         options: chartOptions
     });
 }
+
 
 
 function updateSummary() {
@@ -362,3 +372,23 @@ document.getElementById("material-selector").addEventListener(
 
 // Load data when the dashboard opens
 fetchPrices();
+
+// Handle time range button clicks
+document.querySelectorAll(".time-filter").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        selectedTimeRange = Number(this.dataset.range);
+
+        // Update active button styling
+        document.querySelectorAll(".time-filter").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        // Refresh graph
+        updateChart();
+    });
+
+});
